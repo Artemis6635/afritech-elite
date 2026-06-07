@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AfriTech Elite - Collectif Numérique d'Excellence</title>
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --accent-green: #10b981;
+            --accent-blue: #3b82f6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(12px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            background: linear-gradient(to right, var(--accent-green), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--accent-green);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 2rem 4rem;
+            background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.1), transparent 40%),
+                        radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.1), transparent 40%);
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(to right, #6EE7B7, #3B82F6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background-color: var(--accent-green);
+            color: #0f172a;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Section Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent-green);
+            border-radius: 2px;
+        }
+
+        /* Pillars / Domains Grid */
+        .grid-pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .pillar-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        .pillar-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .pillar-card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+
+        .pillar-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Filter Controls */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--accent-blue);
+            border-color: var(--accent-blue);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+        }
+
+        /* Directory / Team Grid */
+        .directory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .profile-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            border-color: rgba(255,255,255,0.15);
+        }
+
+        .profile-header {
+            padding: 2rem 1.5rem 1rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #0f172a;
+            border: 3px solid var(--bg-secondary);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .badge-mentor {
+            background-color: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .badge-talent {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .profile-body {
+            padding: 0 1.5rem 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .profile-body h3 {
+            font-size: 1.3rem;
+            text-align: center;
+            margin-bottom: 0.25rem;
+        }
+
+        .specialty {
+            color: var(--accent-green);
+            font-size: 0.85rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .bio {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .skills-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .tag {
+            background-color: var(--bg-secondary);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0b0f19;
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 4rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">🌍 AfriTech Elite</div>
+            <nav>
+                <ul>
+                    <li><a href="#accueil" class="active">Accueil</a></li>
+                    <li><a href="#domaines">Secteurs</a></li>
+                    <li><a href="#communaute">Membres</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="accueil" class="hero">
+        <h1>Bâtir l'Avenir Numérique de l'<span>Afrique</span></h1>
+        <p>Bienvenue dans notre communauté d'excellence. Nous réunissons mentors chevronnés et jeunes talents passionnés pour apprendre, collaborer, innover et transformer technologiquement le continent.</p>
+        <div class="cta-buttons">
+            <a href="#communaute" class="btn btn-primary">Découvrir les Profils</a>
+            <a href="https://github.com" target="_blank" class="btn btn-secondary">Voir le Dépôt GitHub</a>
+        </div>
+    </section>
+
+    <section id="domaines" class="container">
+        <h2>Nos Domaines d'Expertise</h2>
+        <div class="grid-pillars">
+            <div class="pillar-card">
+                <div class="pillar-icon">💻</div>
+                <h3>Dev Full Stack</h3>
+                <p>Création d'applications web modernes et scalables (React, Laravel, Django, Node.js).</p>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-icon">🔐</div>
+                <h3>Cybersécurité</h3>
+                <p>Pentesting, Ethical Hacking, audit de vulnérabilités et protection des infrastructures réelles.</p>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-icon">🤖</div>
+                <h3>Intelligence Artificielle</h3>
+                <p>Modèles prédictifs, Data Science, automatisation avancée et IA Générative.</p>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-icon">🌐</div>
+                <h3>Systèmes & Cloud</h3>
+                <p>Administration Linux, architecture réseaux Cisco/MikroTik, virtualisation et Cloud.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="communaute" class="container">
+        <h2>Membres du Collectif</h2>
+        <p style="color: var(--text-muted); margin-bottom: 2rem; margin-top: -1.5rem;">Explorez les profils de nos mentors experts et des jeunes talents prometteurs.</p>
+        
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Tous les profils</button>
+            <button class="filter-btn" data-filter="mentor">Mentors</button>
+            <button class="filter-btn" data-filter="talent">Jeunes Talents</button>
+        </div>
+
+        <div class="directory-grid" id="directoryGrid">
+            </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 AfriTech Elite. Conçu pour le développement technologique de la jeunesse africaine.</p>
+    </footer>
+
+    <script>
+        // BASE DE DONNÉES : Ajoutez, modifiez ou supprimez vos membres ici !
+        const members = [
+            {
+                name: "Dr. Amadou Diallo",
+                role: "mentor",
+                specialty: "Expert Cybersécurité & OSINT",
+                bio: "Plus de 10 ans d'expérience en audit de sécurité et protection des infrastructures critiques. Passionné par la formation de la prochaine génération de gardiens du cyberespace africain.",
+                avatarSeed: "AD",
+                skills: ["Ethical Hacking", "Linux", "Forensics"]
+            },
+            {
+                name: "Fatoumata Kamara",
+                role: "talent",
+                specialty: "Développeuse Full Stack",
+                bio: "Étudiante passionnée par l'écosystème JavaScript. Conçoit des plateformes web interactives et performantes avec React et Node.js. En quête de nouveaux défis en équipe.",
+                avatarSeed: "FK",
+                skills: ["HTML/CSS", "JavaScript", "React", "Git"]
+            },
+            {
+                name: "Emmanuel Mensah",
+                role: "mentor",
+                specialty: "Architecte Cloud & IA",
+                bio: "Ingénieur Senior spécialisé dans le déploiement d'infrastructures Cloud hautement disponibles et l'intégration de modèles de Deep Learning appliqués aux défis du continent.",
+                avatarSeed: "EM",
+                skills: ["Python", "AWS", "Machine Learning"]
+            },
+            {
+                name: "Chinedu Okafor",
+                role: "talent",
+                specialty: "Développeur Mobile",
+                bio: "Jeune développeur spécialisé dans la création d'applications mobiles cross-platform fluides avec Flutter. Amoureux du code propre.",
+                avatarSeed: "CO",
+                skills: ["Flutter", "Dart", "Firebase"]
+            }
+        ];
+
+        const directoryGrid = document.getElementById('directoryGrid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        function renderProfiles(filter = 'all') {
+            directoryGrid.innerHTML = ''; 
+            
+            const filteredMembers = filter === 'all' 
+                ? members 
+                : members.filter(member => member.role === filter);
+
+            filteredMembers.forEach(member => {
+                const card = document.createElement('div');
+                card.className = `profile-card`;
+                
+                const tagsHtml = member.skills.map(skill => `<span class="tag">${skill}</span>`).join('');
+                const badgeLabel = member.role === 'mentor' ? 'Mentor' : 'Jeune Talent';
+                const badgeClass = member.role === 'mentor' ? 'badge-mentor' : 'badge-talent';
+
+                card.innerHTML = `
+                    <div class="profile-header">
+                        <div class="badge ${badgeClass}">${badgeLabel}</div>
+                        <div class="avatar">${member.avatarSeed}</div>
+                    </div>
+                    <div class="profile-body">
+                        <div>
+                            <h3>${member.name}</h3>
+                            <div class="specialty">${member.specialty}</div>
+                            <p class="bio" title="${member.bio}">${member.bio}</p>
+                        </div>
+                        <div class="skills-tags">${tagsHtml}</div>
+                    </div>
+                `;
+                directoryGrid.appendChild(card);
+            });
+        }
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                renderProfiles(button.getAttribute('data-filter'));
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => { renderProfiles(); });
+    </script>
+</body>
+</html>
